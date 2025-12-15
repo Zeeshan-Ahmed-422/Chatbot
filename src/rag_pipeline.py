@@ -31,8 +31,9 @@ class RAGPipeline:
                 break
         
         if not student_data:
+            # If student not found, provide helpful message
             return {
-                "response": f"Student with ID {student_id} not found in the database.",
+                "response": f"I don't have data for student ID {student_id}. Please select a student from the sidebar to begin our conversation.",
                 "performance_category": None,
                 "conversation_history": conversation_history,
                 "suggestions": []
@@ -42,7 +43,7 @@ class RAGPipeline:
         avg_marks = calculate_average_marks(student_data['subjects'])
         performance_category = categorize_performance(avg_marks, student_data['attendance'])
         
-        # Step 3: Prepare context
+        # Step 3: Prepare context with student info
         context = retrieved_docs[0]
         
         # Step 4: Generate conversational response with history
